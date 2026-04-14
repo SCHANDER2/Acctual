@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no" />
+  <title>Acctual – Invoices that work harder</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#A5A1F7',
+            'bg-base': '#f7fafc',
+            'text-main': '#000000e6',
+            'text-muted': '#666666',
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { background: #f7fafc; font-family: 'Inter', sans-serif; color: #000000e6; -webkit-font-smoothing: antialiased; }
+    a { text-decoration: none; color: inherit; }
+    .btn-dark { color: #ffffff !important; }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] summary .plus { transform: rotate(45deg); }
+    .plus { transition: transform 0.2s ease; display: inline-block; }
+    summary { color: #000000e6; list-style: none; }
+    .footer-link { color: #666666; }
+    .footer-link:hover { color: #000000; }
+  </style>
+</head>
+<body class="bg-bg-base text-text-main text-[13px]" spellcheck="false">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50 bg-[#f7fafc]/95 backdrop-blur-sm border-b border-gray-100">
+    <div class="max-w-[900px] mx-auto px-6 flex items-center justify-between h-12">
+      <div class="flex items-center gap-1.5">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M21.5 2.5C21.5 2.5 15 3 12 9C9 15 9 21.5 9 21.5" stroke="#004370" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M2.5 21.5C2.5 21.5 3 15 9 12C15 9 21.5 9 21.5 9" stroke="#A5A1F7" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span class="font-semibold text-[13px] tracking-tight">Acctual</span>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-[12.5px] text-text-muted font-medium">
+        <a href="#" class="footer-link">Pricing</a>
+        <a href="#" class="footer-link">Blog</a>
+        <a href="#" class="footer-link">Help</a>
+        <a href="#" class="footer-link">Guides</a>
+      </nav>
+      <a href="#" class="btn-dark bg-black text-white text-[12px] font-medium px-3.5 py-1.5 rounded-full hover:bg-gray-800">Create invoice</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative max-w-[1280px] mx-auto pt-16 pb-8 text-center overflow-hidden">
+    <!-- Floating decorative: keyboard top-left -->
+    <div class="absolute top-0 left-0 w-[200px] pointer-events-none select-none" style="transform:rotate(-5deg) translate(-15px,-5px);opacity:0.92;">
+      <img src="https://picsum.photos/id/180/400/280" alt="" class="rounded-2xl w-full object-cover" style="height:155px;" />
+    </div>
+    <!-- Floating decorative: items top-right -->
+    <div class="absolute top-2 right-4 pointer-events-none select-none flex flex-col items-end gap-2">
+      <img src="https://picsum.photos/id/431/120/80" alt="" class="rounded-xl object-cover" style="width:95px;height:68px;transform:rotate(3deg);" />
+      <img src="https://picsum.photos/id/429/80/60" alt="" class="rounded-lg object-cover" style="width:68px;height:52px;transform:rotate(-2deg);" />
+    </div>
+    <div class="max-w-[900px] mx-auto px-6">
+    <p class="text-[11px] text-text-muted tracking-widest uppercase mb-3 font-medium">The #1 fastest invoicing tool for freelancers</p>
+    <h1 class="text-[42px] font-bold leading-[1.15] tracking-tight mb-3">Invoices that work harder</h1>
+    <p class="text-text-muted text-[13.5px] max-w-[380px] mx-auto mb-6 leading-relaxed">
+      Send beautiful invoices in seconds. Get paid the same day with lower fees and zero hassle.
+    </p>
+    <a href="#" class="btn-dark inline-block bg-black text-white font-medium px-5 py-2.5 rounded-full text-[13px] hover:bg-gray-800 mb-8">
+      Create Invoice
+    </a>
+    <!-- Stats -->
+    <div class="flex items-center justify-center gap-5 text-[11.5px] text-text-muted mb-12">
+      <div class="flex items-center gap-1">
+        <span class="text-yellow-400">★</span>
+        <span class="font-semibold text-text-main">4.9</span>
+        <span class="ml-0.5">rating</span>
+      </div>
+      <div class="w-px h-3 bg-gray-200"></div>
+      <div><span class="font-semibold text-text-main">11</span><span class="ml-1">currencies</span></div>
+      <div class="w-px h-3 bg-gray-200"></div>
+      <div><span class="font-semibold text-text-main">70+</span><span class="ml-1">payment links</span></div>
+    </div>
+
+    <!-- Invoice cards -->
+    <div class="flex justify-center gap-4">
+      <!-- Card 1 -->
+      <div class="bg-white rounded-2xl p-5 w-[230px] shadow-[0_4px_24px_rgba(0,0,0,0.09)] text-left">
+        <div class="flex items-center gap-2 mb-3">
+          <div class="w-7 h-7 rounded-full bg-pink-50 flex items-center justify-center text-[11px] font-semibold text-pink-400 border border-pink-100">J</div>
+          <div>
+            <p class="text-[11px] font-semibold leading-tight">John Marketing</p>
+            <p class="text-[10px] text-text-muted">Invoice #0021</p>
+          </div>
+        </div>
+        <div class="space-y-1 mb-2.5">
+          <div class="flex justify-between text-[10.5px]" style="color:#666"><span>Design work</span><span>$2,400</span></div>
+          <div class="flex justify-between text-[10.5px]" style="color:#666"><span>Consulting</span><span>$800</span></div>
+        </div>
+        <div class="border-t border-gray-100 pt-2 flex justify-between items-center">
+          <span class="text-[10px] text-text-muted">Total</span>
+          <span class="text-[12px] font-bold">$3,200.00</span>
+        </div>
+        <div class="mt-2">
+          <span class="inline-block bg-green-50 text-green-600 text-[10px] font-medium px-2 py-0.5 rounded-full border border-green-100">Paid</span>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="bg-white rounded-2xl p-5 w-[230px] shadow-[0_4px_24px_rgba(0,0,0,0.09)] text-left">
+        <div class="flex items-center gap-2 mb-3">
+          <div class="w-7 h-7 rounded-full bg-purple-50 flex items-center justify-center text-[11px] font-semibold text-purple-400 border border-purple-100">A</div>
+          <div>
+            <p class="text-[11px] font-semibold leading-tight">Anthropic</p>
+            <p class="text-[10px] text-text-muted">Invoice #0034</p>
+          </div>
+        </div>
+        <div class="space-y-1 mb-2.5">
+          <div class="flex justify-between text-[10.5px]" style="color:#666666 !important"><span style="color:#666666 !important">Strategy</span><span style="color:#666666 !important">$4,500</span></div>
+          <div class="flex justify-between text-[10.5px]" style="color:#666666 !important"><span style="color:#666666 !important">Research</span><span style="color:#666666 !important">$1,200</span></div>
+        </div>
+        <div class="border-t border-gray-100 pt-2 flex justify-between items-center">
+          <span class="text-[10px] text-text-muted">Total</span>
+          <span class="text-[12px] font-bold">$5,700.00</span>
+        </div>
+        <div class="mt-2">
+          <span class="inline-block bg-amber-50 text-amber-600 text-[10px] font-medium px-2 py-0.5 rounded-full border border-amber-100">Pending</span>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- PARTNER LOGOS -->
+  <section class="max-w-[900px] mx-auto px-6 py-6">
+    <p class="text-center text-[10.5px] text-text-muted mb-5 tracking-widest uppercase">Used by freelancers at</p>
+    <div class="flex items-center justify-center gap-8 opacity-30 grayscale select-none">
+      <span class="font-semibold text-[13px]">Stripe</span>
+      <span class="font-semibold text-[13px]">Shopify</span>
+      <span class="font-semibold text-[13px]">Figma</span>
+      <span class="font-semibold text-[13px]">Notion</span>
+      <span class="font-semibold text-[13px]">Linear</span>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="max-w-[900px] mx-auto px-6 my-6">
+    <div class="btn-dark bg-black text-white rounded-3xl px-10 py-12 text-center">
+      <blockquote class="text-[19px] font-medium leading-snug max-w-sm mx-auto mb-6">
+        "Acctual makes invoices so easy. One click and 30 minutes later we got paid!"
+      </blockquote>
+      <div class="flex items-center justify-center gap-2.5">
+        <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-[11px] font-semibold">S</div>
+        <div class="text-left">
+          <p class="text-[12px] font-semibold">Sarah Kovac</p>
+          <p class="text-[10.5px] text-white/50">Founder, Studio Kovac (Praha)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY ACCTUAL -->
+  <section class="max-w-[900px] mx-auto px-6 py-12">
+    <h2 class="text-[22px] font-bold mb-1.5">Why Acctual?</h2>
+    <p class="text-text-muted text-[13px] mb-8 max-w-md leading-relaxed">
+      We built Acctual because every other invoicing tool is either too complex, too expensive, or too slow. Here's what makes us different.
+    </p>
+    <div class="grid grid-cols-3 gap-x-10 gap-y-8">
+      <div>
+        <div class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center mb-2.5">
+          <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <p class="text-[12.5px] font-semibold mb-1">Send in 60 seconds</p>
+        <p class="text-[11.5px] text-text-muted leading-relaxed">Create and send a professional invoice in under a minute. No learning curve required.</p>
+      </div>
+      <div>
+        <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mb-2.5">
+          <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <p class="text-[12.5px] font-semibold mb-1">Get paid same day</p>
+        <p class="text-[11.5px] text-text-muted leading-relaxed">Clients pay instantly via Stripe. Funds reach your bank or wallet the same day.</p>
+      </div>
+      <div>
+        <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center mb-2.5">
+          <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <p class="text-[12.5px] font-semibold mb-1">Auto reminders</p>
+        <p class="text-[11.5px] text-text-muted leading-relaxed">Automatic nudges chase late payments so you don't have to send awkward follow-ups.</p>
+      </div>
+      <div>
+        <div class="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center mb-2.5">
+          <svg class="w-4 h-4 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        </div>
+        <p class="text-[12.5px] font-semibold mb-1">Beautiful design</p>
+        <p class="text-[11.5px] text-text-muted leading-relaxed">Professionally designed templates that make your brand look polished and trustworthy.</p>
+      </div>
+      <div>
+        <div class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center mb-2.5">
+          <svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+        </div>
+        <p class="text-[12.5px] font-semibold mb-1">QuickBooks &amp; Xero sync</p>
+        <p class="text-[11.5px] text-text-muted leading-relaxed">Every transaction auto-syncs with your accounting software. Tax season, sorted.</p>
+      </div>
+      <div>
+        <div class="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center mb-2.5">
+          <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
+        </div>
+        <p class="text-[12.5px] font-semibold mb-1">11 currencies</p>
+        <p class="text-[11.5px] text-text-muted leading-relaxed">Invoice international clients in their local currency. Multi-currency, made simple.</p>
+      </div>
+    </div>
+    <div class="mt-8">
+      <a href="#" class="btn-dark inline-block bg-black text-white text-[12px] font-medium px-4 py-2 rounded-full hover:bg-gray-800">Start free →</a>
+    </div>
+  </section>
+
+  <!-- COMPARISON -->
+  <section class="max-w-[900px] mx-auto px-6 py-10">
+    <div class="grid md:grid-cols-2 gap-8 items-start">
+      <div>
+        <h2 class="text-[20px] font-bold leading-snug">Accounting platforms are a slow, expensive way to invoice clients</h2>
+        <p class="text-[12.5px] text-text-muted mt-3 leading-relaxed max-w-xs">They're built for accountants, not freelancers. Acctual is different — fast, simple, and free to start.</p>
+        <ul class="mt-4 space-y-1.5 text-[11.5px] text-text-muted">
+          <li class="flex items-start gap-2"><span class="mt-0.5 text-red-400">✗</span><span>Complex, bloated interfaces</span></li>
+          <li class="flex items-start gap-2"><span class="mt-0.5 text-red-400">✗</span><span>Slow ACH payouts (5–7 business days)</span></li>
+          <li class="flex items-start gap-2"><span class="mt-0.5 text-red-400">✗</span><span>Monthly subscription fees of $17–$50+</span></li>
+        </ul>
+      </div>
+      <div class="grid grid-cols-3 gap-3">
+        <div class="bg-[#e8f4fd] rounded-2xl p-4 text-center">
+          <div class="w-9 h-9 bg-blue-200 rounded-xl mx-auto mb-2 flex items-center justify-center">
+            <span class="text-blue-700 font-bold text-[10px]">QB</span>
+          </div>
+          <p class="text-[11px] font-semibold mb-0.5">QuickBooks</p>
+          <p class="text-[10.5px] text-text-muted">$30/mo</p>
+          <p class="text-[10px] text-text-muted mt-1.5">Complex</p>
+        </div>
+        <div class="bg-[#fce8f4] rounded-2xl p-4 text-center">
+          <div class="w-9 h-9 bg-pink-200 rounded-xl mx-auto mb-2 flex items-center justify-center">
+            <span class="text-pink-700 font-bold text-[10px]">FB</span>
+          </div>
+          <p class="text-[11px] font-semibold mb-0.5">FreshBooks</p>
+          <p class="text-[10.5px] text-text-muted">$17/mo</p>
+          <p class="text-[10px] text-text-muted mt-1.5">Slow payouts</p>
+        </div>
+        <div class="bg-[#ede8fd] rounded-2xl p-4 text-center border border-primary/30">
+          <div class="w-9 h-9 bg-purple-200 rounded-xl mx-auto mb-2 flex items-center justify-center">
+            <span class="text-purple-700 font-bold text-[10px]">AC</span>
+          </div>
+          <p class="text-[11px] font-semibold mb-0.5">Acctual</p>
+          <p class="text-[10.5px] text-primary font-semibold">Free</p>
+          <p class="text-[10px] text-text-muted mt-1.5">60s invoices</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES HEADER -->
+  <section class="max-w-[900px] mx-auto px-6 pt-10 pb-4 text-center">
+    <h2 class="text-[22px] md:text-[26px] font-bold leading-snug max-w-lg mx-auto">
+      We designed a faster invoice experience with lower fees
+    </h2>
+  </section>
+
+  <!-- FEATURE 1 – Invoice designer -->
+  <section class="max-w-[900px] mx-auto px-6 py-10">
+    <div class="grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <p class="text-[10.5px] font-semibold text-primary uppercase tracking-wider mb-2">Beautiful templates</p>
+        <h3 class="text-[17px] font-bold mb-2.5 leading-snug">Create a beautiful invoice without hiring a professional designer</h3>
+        <p class="text-[12.5px] text-text-muted leading-relaxed mb-2">Your clients will be impressed. Choose from clean, modern templates and customize your logo, colors, and layout in seconds.</p>
+        <p class="text-[12px] text-text-muted">Doesn't need credit card address.</p>
+        <a href="#" class="inline-block mt-3 text-[12px] font-medium underline underline-offset-2">Learn more →</a>
+      </div>
+      <div class="relative">
+        <img src="https://picsum.photos/id/20/920/560" alt="Invoice designer" class="w-full rounded-2xl object-cover" style="height:280px;filter:brightness(0.95) saturate(1.05);" />
+        <div class="absolute bottom-4 right-4 bg-white rounded-2xl shadow-lg p-3 max-w-[160px]">
+          <p class="text-[10.5px] font-semibold text-text-main mb-0.5">Invoice Preview</p>
+          <p class="text-[10px] text-text-muted">Looks great — I'm ready to send it!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE 2 – Payment link -->
+  <section class="max-w-[900px] mx-auto px-6 py-10">
+    <div class="grid md:grid-cols-2 gap-8 items-center">
+      <div class="relative order-2 md:order-1">
+        <img src="https://picsum.photos/id/3/920/560" alt="Payment link" class="w-full rounded-2xl object-cover" style="height:280px;filter:brightness(0.88) saturate(0.95) sepia(0.15);" />
+        <div class="absolute bottom-4 left-4 bg-white rounded-2xl shadow-lg p-3 max-w-[170px]">
+          <p class="text-[10.5px] font-semibold mb-1">Payment received</p>
+          <div class="flex items-center gap-1.5">
+            <div class="w-4 h-4 rounded-full bg-green-100 flex items-center justify-center text-green-600 text-[9px]">✓</div>
+            <span class="text-[10px] text-text-muted">$3,200.00 via Stripe</span>
+          </div>
+        </div>
+      </div>
+      <div class="order-1 md:order-2">
+        <p class="text-[10.5px] font-semibold text-blue-500 uppercase tracking-wider mb-2">Payment links</p>
+        <h3 class="text-[17px] font-bold mb-2.5 leading-snug">Brand new payment link that offers every method and lowers your fees</h3>
+        <p class="text-[12.5px] text-text-muted leading-relaxed mb-2">Share one link. Your client picks how they pay — card, bank, or wallet. You always get the lowest processing rate.</p>
+        <p class="text-[12px] text-text-muted">Doesn't need credit card address.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE 3 – Same-day payment -->
+  <section class="max-w-[900px] mx-auto px-6 py-10">
+    <div class="grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <p class="text-[10.5px] font-semibold text-green-600 uppercase tracking-wider mb-2">Fast payouts</p>
+        <h3 class="text-[17px] font-bold mb-2.5 leading-snug">Get same-day payment, sent directly to your bank account or wallet</h3>
+        <p class="text-[12.5px] text-text-muted leading-relaxed">No more waiting 5–7 business days. Connect your bank account or crypto wallet and receive funds the moment your client pays.</p>
+      </div>
+      <div class="relative">
+        <img src="https://picsum.photos/id/545/920/560" alt="Same day payment" class="w-full rounded-2xl object-cover" style="height:280px;filter:brightness(0.7) saturate(0.8);" />
+        <div class="absolute bottom-5 right-5 bg-white rounded-2xl shadow-lg px-3 py-2.5 text-[10.5px] max-w-[160px]">
+          <p class="font-semibold text-text-main mb-0.5">Transfer complete</p>
+          <p class="text-[10px] text-text-muted">$5,700 sent to your bank account directly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE 4 – Auto nudges -->
+  <section class="max-w-[900px] mx-auto px-6 py-10">
+    <div class="grid md:grid-cols-2 gap-8 items-center">
+      <div class="relative order-2 md:order-1">
+        <img src="https://picsum.photos/id/24/920/560" alt="Auto nudges" class="w-full rounded-2xl object-cover" style="height:280px;filter:brightness(1.02) saturate(0.9);" />
+        <div class="absolute bottom-4 left-4 bg-white rounded-2xl shadow-lg p-3 max-w-[180px]">
+          <p class="text-[10.5px] font-semibold mb-0.5">Reminder sent</p>
+          <p class="text-[10px] text-text-muted">Invoice #0021 is 3 days overdue — nudge sent automatically.</p>
+        </div>
+      </div>
+      <div class="order-1 md:order-2">
+        <p class="text-[10.5px] font-semibold text-yellow-600 uppercase tracking-wider mb-2">Auto reminders</p>
+        <h3 class="text-[17px] font-bold mb-2.5 leading-snug">Obtain your payments with automatic nudges, not awkward emails</h3>
+        <p class="text-[12.5px] text-text-muted leading-relaxed">We send polite, on-brand payment reminders on your behalf. Set the schedule once; Acctual handles the follow-up forever.</p>
+        <p class="text-[12px] text-text-muted mt-2">We can send gentle reminders at intervals you pick.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE 5 – QuickBooks / Xero -->
+  <section class="max-w-[900px] mx-auto px-6 py-10">
+    <div class="grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <p class="text-[10.5px] font-semibold text-indigo-500 uppercase tracking-wider mb-2">Accounting sync</p>
+        <h3 class="text-[17px] font-bold mb-2.5 leading-snug">Automatically sync and reconcile each transaction with QuickBooks and Xero</h3>
+        <p class="text-[12.5px] text-text-muted leading-relaxed mb-4">Every invoice and payment flows directly into your books with zero manual entry. Connect in one click.</p>
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-1.5 bg-white shadow-sm border border-gray-100 rounded-xl px-3 py-1.5">
+            <span class="font-bold text-[10px] text-green-600">QB</span>
+            <span class="text-[10px] text-text-muted">QuickBooks</span>
+          </div>
+          <div class="flex items-center gap-1.5 bg-white shadow-sm border border-gray-100 rounded-xl px-3 py-1.5">
+            <span class="font-bold text-[10px] text-blue-600">X</span>
+            <span class="text-[10px] text-text-muted">Xero</span>
+          </div>
+        </div>
+      </div>
+      <div class="relative">
+        <img src="https://picsum.photos/id/625/920/560" alt="QuickBooks Xero sync" class="w-full rounded-2xl object-cover" style="height:260px;filter:brightness(1.05) saturate(0.8);" />
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="max-w-[900px] mx-auto px-6 py-14 text-center">
+    <h2 class="text-[22px] font-bold mb-3">Send an invoice that gets you paid faster</h2>
+    <p class="text-[12.5px] text-text-muted mb-6 max-w-[300px] mx-auto leading-relaxed">
+      Join thousands of freelancers who invoice smarter with Acctual.
+    </p>
+    <a href="#" class="btn-dark inline-block bg-black text-white font-medium px-5 py-2.5 rounded-full text-[13px] hover:bg-gray-800 mb-10">
+      Create Invoice →
+    </a>
+    <div class="rounded-2xl overflow-hidden max-w-xl mx-auto shadow-sm">
+      <img src="https://picsum.photos/id/152/1400/840" alt="Invoice in nature" class="w-full" style="filter:brightness(0.95) saturate(1.1);" />
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="max-w-[680px] mx-auto px-6 py-14">
+    <h2 class="text-[20px] font-bold mb-7">FAQs</h2>
+    <div id="faq-list">
+
+      <div class="faq-item border-b border-gray-200 py-4">
+        <button class="faq-btn w-full flex justify-between items-center text-[13px] font-medium text-left" style="color:#000000e6;background:none;border:none;cursor:pointer;padding:0;">
+          <span>How long does it take to send my first invoice?</span>
+          <span class="faq-icon text-xl ml-4 flex-shrink-0" style="color:#999;transition:transform 0.2s">+</span>
+        </button>
+        <div class="faq-answer hidden"><p class="text-[12.5px] mt-3 leading-relaxed" style="color:#666">Most users send their first invoice within 60 seconds of signing up. Just enter your client's email and add your line items — no setup needed.</p></div>
+      </div>
+
+      <div class="faq-item border-b border-gray-200 py-4">
+        <button class="faq-btn w-full flex justify-between items-center text-[13px] font-medium text-left" style="color:#000000e6;background:none;border:none;cursor:pointer;padding:0;">
+          <span>How much can I earn? Is there a limit?</span>
+          <span class="faq-icon text-xl ml-4 flex-shrink-0" style="color:#999;transition:transform 0.2s">+</span>
+        </button>
+        <div class="faq-answer hidden"><p class="text-[12.5px] mt-3 leading-relaxed" style="color:#666">There is no limit. Whether you invoice $100 or $100,000 a month, Acctual scales with your business at the same low rate.</p></div>
+      </div>
+
+      <div class="faq-item border-b border-gray-200 py-4">
+        <button class="faq-btn w-full flex justify-between items-center text-[13px] font-medium text-left" style="color:#000000e6;background:none;border:none;cursor:pointer;padding:0;">
+          <span>Which cards and bank accounts can my clients pay from?</span>
+          <span class="faq-icon text-xl ml-4 flex-shrink-0" style="color:#999;transition:transform 0.2s">+</span>
+        </button>
+        <div class="faq-answer hidden"><p class="text-[12.5px] mt-3 leading-relaxed" style="color:#666">Clients can pay with Visa, Mastercard, Amex, ACH bank transfer, Apple Pay, Google Pay, and more — depending on their region.</p></div>
+      </div>
+
+      <div class="faq-item border-b border-gray-200 py-4">
+        <button class="faq-btn w-full flex justify-between items-center text-[13px] font-medium text-left" style="color:#000000e6;background:none;border:none;cursor:pointer;padding:0;">
+          <span>How long does it take to receive payment?</span>
+          <span class="faq-icon text-xl ml-4 flex-shrink-0" style="color:#999;transition:transform 0.2s">+</span>
+        </button>
+        <div class="faq-answer hidden"><p class="text-[12.5px] mt-3 leading-relaxed" style="color:#666">Standard payouts arrive within 1–2 business days. With instant payouts enabled, funds can reach your account within hours of payment.</p></div>
+      </div>
+
+      <div class="faq-item border-b border-gray-200 py-4">
+        <button class="faq-btn w-full flex justify-between items-center text-[13px] font-medium text-left" style="color:#000000e6;background:none;border:none;cursor:pointer;padding:0;">
+          <span>Can I connect QuickBooks or Xero?</span>
+          <span class="faq-icon text-xl ml-4 flex-shrink-0" style="color:#999;transition:transform 0.2s">+</span>
+        </button>
+        <div class="faq-answer hidden"><p class="text-[12.5px] mt-3 leading-relaxed" style="color:#666">Yes — connect Acctual to QuickBooks or Xero in one click. Every invoice and payment syncs automatically, with no manual entry required.</p></div>
+      </div>
+
+      <div class="faq-item border-b border-gray-200 py-4">
+        <button class="faq-btn w-full flex justify-between items-center text-[13px] font-medium text-left" style="color:#000000e6;background:none;border:none;cursor:pointer;padding:0;">
+          <span>Is Acctual free to use?</span>
+          <span class="faq-icon text-xl ml-4 flex-shrink-0" style="color:#999;transition:transform 0.2s">+</span>
+        </button>
+        <div class="faq-answer hidden"><p class="text-[12.5px] mt-3 leading-relaxed" style="color:#666">Acctual is free to sign up and create invoices. We charge a small processing fee only when you receive payment — no monthly subscription.</p></div>
+      </div>
+
+      <div class="faq-item border-b border-gray-200 py-4">
+        <button class="faq-btn w-full flex justify-between items-center text-[13px] font-medium text-left" style="color:#000000e6;background:none;border:none;cursor:pointer;padding:0;">
+          <span>Can I send invoices in multiple currencies?</span>
+          <span class="faq-icon text-xl ml-4 flex-shrink-0" style="color:#999;transition:transform 0.2s">+</span>
+        </button>
+        <div class="faq-answer hidden"><p class="text-[12.5px] mt-3 leading-relaxed" style="color:#666">Yes — Acctual supports 11 currencies including USD, EUR, GBP, CAD, AUD, and more. Invoice international clients in their preferred currency.</p></div>
+      </div>
+
+    </div>
+  </section>
+  <script>
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const answer = btn.nextElementSibling;
+        const icon = btn.querySelector('.faq-icon');
+        const isOpen = !answer.classList.contains('hidden');
+        answer.classList.toggle('hidden', isOpen);
+        icon.style.transform = isOpen ? '' : 'rotate(45deg)';
+      });
+    });
+  </script>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-gray-200 bg-bg-base">
+    <div class="max-w-[900px] mx-auto px-6 py-10">
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-8 mb-10">
+        <div class="col-span-2 md:col-span-1">
+          <div class="flex items-center gap-1.5 mb-2.5">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M21.5 2.5C21.5 2.5 15 3 12 9C9 15 9 21.5 9 21.5" stroke="#004370" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M2.5 21.5C2.5 21.5 3 15 9 12C15 9 21.5 9 21.5 9" stroke="#A5A1F7" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span class="font-semibold text-[12.5px] tracking-tight">Acctual</span>
+          </div>
+          <p class="text-[11px] text-text-muted leading-relaxed mb-3">Create beautiful invoices and get paid faster.</p>
+          <a href="#" class="btn-dark inline-block bg-black text-white text-[11px] font-medium px-3 py-1.5 rounded-full">Create invoice</a>
+        </div>
+        <div>
+          <p class="text-[10.5px] font-semibold uppercase tracking-wider mb-3">Product</p>
+          <ul class="space-y-2 text-[11.5px] text-text-muted">
+            <li><a href="#" class="footer-link">Features</a></li>
+            <li><a href="#" class="footer-link">Pricing</a></li>
+            <li><a href="#" class="footer-link">Changelog</a></li>
+            <li><a href="#" class="footer-link">Integrations</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-[10.5px] font-semibold uppercase tracking-wider mb-3">Resources</p>
+          <ul class="space-y-2 text-[11.5px] text-text-muted">
+            <li><a href="#" class="footer-link">Blog</a></li>
+            <li><a href="#" class="footer-link">Guides</a></li>
+            <li><a href="#" class="footer-link">Help Center</a></li>
+            <li><a href="#" class="footer-link">Templates</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-[10.5px] font-semibold uppercase tracking-wider mb-3">Company</p>
+          <ul class="space-y-2 text-[11.5px] text-text-muted">
+            <li><a href="#" class="footer-link">About</a></li>
+            <li><a href="#" class="footer-link">Careers</a></li>
+            <li><a href="#" class="footer-link">Privacy</a></li>
+            <li><a href="#" class="footer-link">Terms</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-[10.5px] font-semibold uppercase tracking-wider mb-3">Social</p>
+          <ul class="space-y-2 text-[11.5px] text-text-muted">
+            <li><a href="#" class="footer-link">Twitter / X</a></li>
+            <li><a href="#" class="footer-link">LinkedIn</a></li>
+            <li><a href="#" class="footer-link">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-200 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-6 text-[11px] text-text-muted">
+          <div>
+            <span class="font-bold text-text-main text-[13px]">$500,000+</span>
+            <p class="text-[10px]">invoiced this month</p>
+          </div>
+          <div class="w-px h-7 bg-gray-200"></div>
+          <div>
+            <span class="font-bold text-text-main text-[13px]">4.9 ★</span>
+            <p class="text-[10px]">average rating</p>
+          </div>
+          <div class="w-px h-7 bg-gray-200"></div>
+          <div>
+            <span class="font-bold text-text-main text-[13px]">Terra</span>
+            <p class="text-[10px]">payment partner</p>
+          </div>
+        </div>
+        <p class="text-[11px] text-text-muted">© 2024 Acctual. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
